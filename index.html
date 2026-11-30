@@ -61,13 +61,62 @@
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Brand Identity -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <!-- Custom SVG Emblem matching Luxeco Pin & Airplane Logo -->
-        <div class="w-10 h-10 rounded-xl bg-luxnavy-800 flex items-center justify-center shadow-sm group-hover:bg-luxnavy-900 transition-colors shrink-0">
-          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M28 10C17.5066 10 9 18.5066 9 29C9 37.848 15.048 45.284 23.24 47.41L28 56L32.76 47.41C40.952 45.284 47 37.848 47 29C47 26.8 46.62 24.69 45.93 22.73" stroke="#5892B0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M55 9L38 16L27 13L23 16L32 22L25 29L19 28L16 31L24 35L28 43L31 40L30 34L37 27L43 36L46 32L43 21L55 9Z" fill="#00A6D6"/>
+      <!-- Brand Identity (Original Luxeco Pin & Airplane Logo) -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-11 h-11 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-11 h-11" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Luxeco Travel and Tours Logo">
+            <defs>
+              <linearGradient id="luxecoPlaneGrad" x1="55" y1="60" x2="115" y2="5" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0077B6" />
+                <stop offset="55%" stop-color="#0096C7" />
+                <stop offset="100%" stop-color="#00B4D8" />
+              </linearGradient>
+              <linearGradient id="luxecoRayDark" x1="25" y1="75" x2="68" y2="45" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#005F99" />
+                <stop offset="100%" stop-color="#0082B8" />
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Map Pin Body (Interrupted at upper-right for airplane clearance) -->
+            <path d="M 88.5 34.5 A 45 45 0 1 0 92.5 44.5 L 82.5 52.5 A 31 31 0 1 1 78.5 42.5 Z" fill="#5C95B1" />
+            <!-- Map Pin Bottom Pointer -->
+            <path d="M 29.5 101.5 L 51 133 L 72.5 101.5 Z" fill="#5C95B1" />
+
+            <!-- Inner Contrail Rays -->
+            <!-- Top Contrail Ray -->
+            <path d="M 65.5 45.2 L 26.5 54.5 C 25.5 59.5 26 64.5 27.5 69 L 66.2 46.2 Z" fill="url(#luxecoRayDark)" />
+            <!-- Middle Contrail Ray (Bridges from lower-left pin inner rim) -->
+            <path d="M 66.8 46.8 L 24.5 76.5 L 33.5 85.5 L 67.5 47.6 Z" fill="#5C95B1" />
+            <!-- Bottom Contrail Ray -->
+            <path d="M 68.2 48.2 L 42 84.5 C 46.5 86 51.5 86.2 56.2 85.5 L 69 48.8 Z" fill="url(#luxecoRayDark)" />
+
+            <!-- Airplane Silhouette -->
+            <path d="
+              M 116.5 4.5
+              C 112 2.5 103 6.5 96.5 13
+              L 90.5 19
+              L 61 12.5
+              L 51.5 18.5
+              L 81 28.5
+              L 68.5 41
+              L 56.5 39.5
+              C 54.5 39.3 53 41.2 54.2 42.8
+              L 65.5 50.5
+              L 73.2 61.8
+              C 74.8 63 76.7 61.5 76.5 59.5
+              L 75 47.5
+              L 87.5 35
+              L 97.5 64.5
+              L 103.5 55
+              L 97 25.5
+              L 103 19.5
+              C 109.5 13 118.5 9 116.5 4.5 Z
+            " fill="url(#luxecoPlaneGrad)" />
+
+            <!-- Left Wing Engine Pod -->
+            <path d="M 73 12.2 L 77.5 8 C 79 6.6 81.2 6.8 82.5 8.2 L 84.2 10.2 C 85.2 11.4 84.8 13.2 83.4 14 L 81.5 15 Z" fill="#00A6D6" />
+            <!-- Right Wing Engine Pod -->
+            <path d="M 103.8 33.5 L 105 31.6 C 105.8 30.2 107.6 29.8 108.8 30.8 L 110.8 32.5 C 112.2 33.8 112.4 36 111 37.5 L 106.8 42 Z" fill="#008BB5" />
           </svg>
         </div>
         <div>
@@ -84,18 +133,6 @@
         <a href="#logistics" class="hover:text-luxcyan-600 transition-colors">Group Logistics</a>
         <a href="#inclusions" class="hover:text-luxcyan-600 transition-colors">Inclusions &amp; Terms</a>
       </nav>
-
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2">
-        <button onclick="copyProposalSummary()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-luxnavy-800 text-xs font-semibold transition-all cursor-pointer" title="Copy proposal summary for email or Viber">
-          <i data-lucide="clipboard-copy" class="w-3.5 h-3.5 text-luxcyan-500"></i>
-          <span>Copy Summary</span>
-        </button>
-        <button onclick="openBookingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-luxnavy-800 hover:bg-luxcyan-600 text-white text-xs font-semibold transition-all cursor-pointer shadow-sm">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Request Quote</span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -124,358 +161,3 @@
             </h1>
             <h2 class="text-base sm:text-xl font-medium text-slate-200">
               Prepared by <span class="text-luxcyan-400 font-bold">Luxeco Travel and Tours</span> <span class="text-luxslate-400 mx-1">|</span> Culinary &amp; Hospitality Field Study
-            </h2>
-          </div>
-
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-            An immersive full-day educational expedition exploring heirloom Kapampangan gastronomy, traditional wood-fired cooking, public market sourcing, and heritage preservation across Central Luzon’s culinary capital.
-          </p>
-
-          <!-- Primary CTAs -->
-          <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
-            <a href="#packages" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-luxcyan-500 hover:bg-luxcyan-400 text-luxnavy-950 font-bold text-sm shadow-lg shadow-luxnavy-950/50 transition-all">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Compare 3 Package Tiers</span>
-            </a>
-            <a href="#itinerary" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all">
-              <i data-lucide="clock" class="w-4 h-4 text-luxcyan-400"></i>
-              <span>View Full Timetable</span>
-            </a>
-            <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-transparent hover:bg-white/10 border border-luxslate-500/50 text-slate-200 font-medium text-sm transition-all cursor-pointer">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>Print / Save PDF</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Quick-Stats Card (Academic Group Snapshot) -->
-        <div class="lg:col-span-4">
-          <div class="bg-luxnavy-950/75 backdrop-blur-md border border-luxslate-500/40 rounded-2xl p-6 space-y-5 shadow-xl">
-            <div class="flex items-center justify-between border-b border-luxslate-500/30 pb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-luxcyan-400">Group Proposal Snapshot</span>
-              <span class="text-xs text-slate-400">25–27 Total Pax</span>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <div class="flex items-start gap-3">
-                <div class="p-2 rounded-lg bg-luxcyan-500/15 text-luxcyan-400 mt-0.5">
-                  <i data-lucide="users" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-white">22 Students + 3–5 Faculty</p>
-                  <p class="text-slate-300 text-xs">Dedicated educational pacing with Faculty FOC options</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="p-2 rounded-lg bg-luxcyan-500/15 text-luxcyan-400 mt-0.5">
-                  <i data-lucide="bus" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-white">Private Tourist Coaster / 2 Vans</p>
-                  <p class="text-slate-300 text-xs">Door-to-door air-conditioned charter with onboard PA</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="p-2 rounded-lg bg-luxcyan-500/15 text-luxcyan-400 mt-0.5">
-                  <i data-lucide="utensils" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-white">4 Signature Culinary Stops</p>
-                  <p class="text-slate-300 text-xs">Heirloom breakfast, palengke, wood-fired lunch &amp; sweets</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="p-2 rounded-lg bg-luxcyan-500/15 text-luxcyan-400 mt-0.5">
-                  <i data-lucide="award" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-white">Academic Documentation</p>
-                  <p class="text-slate-300 text-xs">Certificates of Immersion &amp; official agency receipts</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-luxslate-500/30 flex items-center justify-between text-xs text-slate-300">
-              <span>Direct Desk:</span>
-              <span class="font-semibold text-luxcyan-400">+63 962 812 9370</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Content Container -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
-
-    <!-- 1. Signature Experience Stops -->
-    <section id="highlights" class="space-y-8">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-luxcyan-600">Curriculum-Aligned Stops</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-luxnavy-900 mt-1">Four Pillars of the Pampanga Immersion</h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-2">
-          Inspired by the Visit Central Luzon culinary route and tailored for Hospitality, Tourism, and Culinary Arts students.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Stop 1 -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-luxcyan-500/50 transition-all">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-luxnavy-800 text-luxcyan-400 flex items-center justify-center">
-              <i data-lucide="coffee" class="w-5 h-5"></i>
-            </div>
-            <span class="text-xs font-bold text-luxslate-600 bg-slate-100 px-3 py-1 rounded-full">Stop 1 • 7:45 AM</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-luxnavy-900">Morning Table Traditions — Kusinang Matua</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mt-2">
-            Authentic Kapampangan heritage breakfast hosted by renowned food historian <strong>Atching Lilian Borromeo</strong> in Mexico, Pampanga—featuring heirloom recipes and a live <em>Sanikulas</em> cookie molding demonstration.
-          </p>
-        </div>
-
-        <!-- Stop 2 -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-luxcyan-500/50 transition-all">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-luxnavy-800 text-luxcyan-400 flex items-center justify-center">
-              <i data-lucide="shopping-basket" class="w-5 h-5"></i>
-            </div>
-            <span class="text-xs font-bold text-luxslate-600 bg-slate-100 px-3 py-1 rounded-full">Stop 2 • 10:00 AM</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-luxnavy-900">Through the Market Lanes — San Fernando</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mt-2">
-            Guided sensory immersion through the <strong>City of San Fernando Public Market (Palengke)</strong> to study regional ingredients, followed by a coordinated <strong>calesa ride</strong> through the historic heritage district.
-          </p>
-        </div>
-
-        <!-- Stop 3 -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-luxcyan-500/50 transition-all">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-luxnavy-800 text-luxcyan-400 flex items-center justify-center">
-              <i data-lucide="flame" class="w-5 h-5"></i>
-            </div>
-            <span class="text-xs font-bold text-luxslate-600 bg-slate-100 px-3 py-1 rounded-full">Stop 3 • 12:00 PM</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-luxnavy-900">A Feast at the Kapampangan Table — Balé Pampanga</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mt-2">
-            Private home-dining culinary feast in Sta. Rita showcasing traditional <strong>wood-fired cooking methods</strong>, slow-simmered heritage dishes, and hospitality service presentation.
-          </p>
-        </div>
-
-        <!-- Stop 4 -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-luxcyan-500/50 transition-all">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-luxnavy-800 text-luxcyan-400 flex items-center justify-center">
-              <i data-lucide="ice-cream-cone" class="w-5 h-5"></i>
-            </div>
-            <span class="text-xs font-bold text-luxslate-600 bg-slate-100 px-3 py-1 rounded-full">Stop 4 • 3:00 PM</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-luxnavy-900">Sweet Stops &amp; City Strolls — Nepo Quad</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mt-2">
-            Afternoon refreshment break in Angeles City’s cultural lifestyle hub—allowing students to sample modern Kapampangan frozen treats, specialty coffee, and local <em>pasalubong</em> delicacies.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Interactive 3-Tier Package & Upgrade Explorer -->
-    <section id="packages" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-luxcyan-600">Flexible Options &amp; Alternatives</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-luxnavy-900 mt-1">3-Tier Educational Package Matrix</h2>
-          <p class="text-slate-600 text-sm mt-1">Select a tier below to compare stop alternatives, hands-on upgrades, and academic inclusions.</p>
-        </div>
-
-        <!-- Interactive Filter Tabs -->
-        <div class="flex flex-wrap gap-2 no-print" role="tablist">
-          <button onclick="switchPackageTab('tier2')" id="tab-tier2" class="tab-btn tab-active px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-            Tier 2: Signature Route (Recommended)
-          </button>
-          <button onclick="switchPackageTab('tier1')" id="tab-tier1" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-            Tier 1: Essential Budget
-          </button>
-          <button onclick="switchPackageTab('tier3')" id="tab-tier3" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-            Tier 3: Culinary Immersion+
-          </button>
-        </div>
-      </div>
-
-      <!-- Tab Content Panels -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <!-- Panel 2: Signature Visit Central Luzon Flow (Default Active) -->
-        <div id="panel-tier2" class="pkg-panel space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div>
-              <h3 class="font-display font-bold text-lg text-luxnavy-900">Tier 2: Signature Visit Central Luzon Flow</h3>
-              <p class="text-xs sm:text-sm text-slate-500">Matches the exact 4-stop culinary heritage sequence tailored for 25–27 pax.</p>
-            </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-full bg-luxcyan-500/15 text-luxnavy-800 border border-luxcyan-500/30 text-xs font-bold w-fit">
-              ₱ [Insert Rate] / Student • 2 Faculty FOC
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxnavy-800 bg-luxcyan-500/20 px-2 py-0.5 rounded">Breakfast &amp; Demo</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Kusinang Matua by Atching Lilian</p>
-              <p class="text-xs text-slate-600 mt-1">Plated heirloom Kapampangan breakfast + live Sanikulas cookie molding lecture and demonstration.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxnavy-800 bg-luxcyan-500/20 px-2 py-0.5 rounded">Market &amp; Heritage</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">San Fernando Palengke + Calesa Fleet</p>
-              <p class="text-xs text-slate-600 mt-1">Split-group guided palengke walk (2 local guides) + pre-booked 9–11 calesa fleet through heritage streets.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxnavy-800 bg-luxcyan-500/20 px-2 py-0.5 rounded">Wood-Fired Feast</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Balé Pampanga (Sta. Rita)</p>
-              <p class="text-xs text-slate-600 mt-1">Private dining buyout for 25–27 guests featuring traditional wood-fired Kapampangan lunch spread.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxnavy-800 bg-luxcyan-500/20 px-2 py-0.5 rounded">Afternoon Break</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Nepo Quad Lifestyle District</p>
-              <p class="text-xs text-slate-600 mt-1">45-minute dessert &amp; pasalubong stop in Angeles City with included local frozen treat voucher.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 1: Essential Heritage Route (Budget / High-Capacity Alternative) -->
-        <div id="panel-tier1" class="pkg-panel hidden space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div>
-              <h3 class="font-display font-bold text-lg text-luxnavy-900">Tier 1: Essential Heritage Route (Budget &amp; High-Capacity Alternative)</h3>
-              <p class="text-xs sm:text-sm text-slate-500">Streamlined routing ideal for tighter student budgets or dates when private homes are fully booked.</p>
-            </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-luxnavy-800 text-xs font-bold w-fit">
-              ₱ [Insert Lower Rate] / Student • 2 Faculty FOC
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxslate-600 bg-slate-200/70 px-2 py-0.5 rounded">Breakfast Alternative</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Kusinang Matua OR 256 Hands / Abe’s Farm</p>
-              <p class="text-xs text-slate-600 mt-1">Traditional Kapampangan breakfast set with cultural orientation in a high-capacity heritage venue.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxslate-600 bg-slate-200/70 px-2 py-0.5 rounded">Walking Immersion</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">San Fernando Palengke &amp; Heritage Walking Tour</p>
-              <p class="text-xs text-slate-600 mt-1">Guided market tour and architectural heritage walk (replaces calesa rental to reduce per-head cost).</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxslate-600 bg-slate-200/70 px-2 py-0.5 rounded">Heritage Restaurant</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Everybody’s Café (San Fernando)</p>
-              <p class="text-xs text-slate-600 mt-1">Iconic Kapampangan heritage restaurant easily seating 30+ guests for a classic regional buffet/set lunch.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <span class="font-mono font-bold text-xs text-luxslate-600 bg-slate-200/70 px-2 py-0.5 rounded">Merienda &amp; Pasalubong</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Susie’s Cuisine Flagship Stop</p>
-              <p class="text-xs text-slate-600 mt-1">All-in-one sit-down merienda (<em>pancit luglug</em>, <em>tibok-tibok</em>, <em>mochi</em>) plus pasalubong shopping.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: Culinary Immersion Plus (Upgraded Academic Workshop Tier) -->
-        <div id="panel-tier3" class="pkg-panel hidden space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div>
-              <h3 class="font-display font-bold text-lg text-luxnavy-900">Tier 3: Culinary Immersion Plus (Hands-On Practicum Upgrade)</h3>
-              <p class="text-xs sm:text-sm text-slate-500">Designed for Culinary &amp; Hospitality departments requiring active workshops and documented hours.</p>
-            </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-full bg-luxnavy-800 text-luxcyan-400 text-xs font-bold w-fit">
-              ₱ [Insert Premium Rate] / Student • All Faculty FOC
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-luxcyan-500/40">
-              <span class="font-mono font-bold text-xs text-white bg-luxnavy-800 px-2 py-0.5 rounded">Hands-On Workshop</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Interactive Sanikulas Baking at Kusinang Matua</p>
-              <p class="text-xs text-slate-600 mt-1">Each student molds, bakes, and packages their own heirloom Sanikulas cookies using antique wooden molds.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-luxcyan-500/40">
-              <span class="font-mono font-bold text-xs text-white bg-luxnavy-800 px-2 py-0.5 rounded">Practicum Challenge</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Palengke Ingredient Challenge + Calesa Ride</p>
-              <p class="text-xs text-slate-600 mt-1">Student teams receive market allowances to source indigenous ingredients (<em>taba ng talangka</em>, <em>buro</em>) + calesa tour.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-luxcyan-500/40">
-              <span class="font-mono font-bold text-xs text-white bg-luxnavy-800 px-2 py-0.5 rounded">Chef’s Table Demo</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Balé Pampanga (or Bale Dutung) Live Kitchen Demo</p>
-              <p class="text-xs text-slate-600 mt-1">30-minute wood-fired culinary technique session with the host chef prior to the multi-course heritage lunch.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-luxcyan-500/40">
-              <span class="font-mono font-bold text-xs text-white bg-luxnavy-800 px-2 py-0.5 rounded">Curated Tasting Flight</span>
-              <p class="font-semibold text-sm text-slate-900 mt-2">Reserved Dessert &amp; Specialty Coffee Flight + Certificates</p>
-              <p class="text-xs text-slate-600 mt-1">Guaranteed seating in Angeles City for a curated dessert tasting + printed Certificates of Culinary Immersion.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Proposed Educational Timetable -->
-    <section id="itinerary" class="space-y-8">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-luxcyan-600">Paced for 25–27 Pax</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-luxnavy-900 mt-1">Proposed Full-Day Itinerary</h2>
-      </div>
-
-      <div class="relative border-l-2 border-luxslate-400/50 ml-3 sm:ml-4 space-y-6 pl-6 sm:pl-8">
-        <!-- Item 1 -->
-        <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-luxnavy-800 ring-4 ring-slate-50"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="font-display font-bold text-luxnavy-900 text-base">05:30 AM — School Assembly &amp; Departure</h3>
-            <span class="text-xs font-semibold text-luxslate-600">Onboard Orientation</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Student headcount verification, waiver check, and safety briefing by Luxeco Tour Coordinator en route via NLEX.</p>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-luxcyan-500 ring-4 ring-slate-50"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="font-display font-bold text-luxnavy-900 text-base">07:45 AM — Morning Table Traditions (Kusinang Matua, Mexico)</h3>
-            <span class="text-xs font-semibold text-luxcyan-600">90 Mins</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Traditional Kapampangan breakfast followed by Atching Lilian’s culinary heritage talk and Sanikulas cookie molding session.</p>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-luxcyan-500 ring-4 ring-slate-50"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="font-display font-bold text-luxnavy-900 text-base">10:00 AM — Through the Market Lanes (San Fernando Palengke &amp; Calesa)</h3>
-            <span class="text-xs font-semibold text-luxcyan-600">75 Mins</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Split-batch market tour (2 groups of 13–14 pax) with accredited CTIPO guides, followed by a heritage district calesa ride.</p>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-luxcyan-500 ring-4 ring-slate-50"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="font-display font-bold text-luxnavy-900 text-base">12:00 PM — A Feast at the Kapampangan Table (Balé Pampanga, Sta. Rita)</h3>
-            <span class="text-xs font-semibold text-luxcyan-600">2.5 Hours</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Exclusive group lunch showcasing slow-cooked, wood-fired Kapampangan dishes, culinary Q&amp;A, and group photo session.</p>
-        </div>
-
-        <!-- Item 5 -->
-        <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-luxcyan-500 ring-4 ring-slate-50"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="font-display font-bold text-luxnavy-900 text-base">03:00 PM — Sweet Stops &amp; City Strolls (Nepo Quad, Angeles City)</h3>
-            <span class="text-xs font-semibold text-luxcyan-600">75 Mins</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Locally inspired frozen treats, specialty coffee exploration, and <em>pasalubong</em> shopping before boarding at 4:30 PM for return trip.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Group Logistics & Risk Management Highlight Card -->
-    <section id="logistics" class="space-y-8">
-      <div class="bg-luxnavy-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-luxslate-600/40">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-
