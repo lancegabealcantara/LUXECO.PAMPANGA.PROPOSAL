@@ -721,20 +721,20 @@
   <!-- Footer -->
   <footer class="bg-luxnavy-950 text-slate-300 border-t border-luxslate-600/30 py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <!-- High-Contrast Reversed Luxeco Travel and Tours Logo for Dark Footer -->
+      <!-- Original Brand Colors with Crisp White Lining for Dark Background Readability -->
       <a href="#top" class="flex items-center group" aria-label="Luxeco Travel and Tours">
-        <svg class="h-12 w-auto transition-transform duration-200 group-hover:scale-105" viewBox="0 0 680 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxeco Travel and Tours">
+        <svg class="h-14 w-auto transition-transform duration-200 group-hover:scale-105" viewBox="0 0 680 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxeco Travel and Tours">
           <defs>
             <linearGradient id="ftPlaneGrad" x1="590" y1="125" x2="668" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#00A6D6" />
-              <stop offset="50%" stop-color="#33BBE3" />
-              <stop offset="100%" stop-color="#66D1F0" />
+              <stop offset="0%" stop-color="#007BB8" />
+              <stop offset="50%" stop-color="#009AD2" />
+              <stop offset="100%" stop-color="#00B5E2" />
             </linearGradient>
             <linearGradient id="ftRayGrad" x1="548" y1="158" x2="602" y2="112" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#008BB5" />
-              <stop offset="100%" stop-color="#33BBE3" />
+              <stop offset="0%" stop-color="#1E4B7A" />
+              <stop offset="100%" stop-color="#007AB8" />
             </linearGradient>
-            <!-- Mask for the 'o' Map Pin so the dark footer inner circle and plane halo cut cleanly -->
+            <!-- Mask for the 'o' Map Pin -->
             <mask id="ftPinMask">
               <rect x="500" y="30" width="180" height="230" fill="white" />
               <circle cx="585" cy="136" r="32" fill="black" />
@@ -747,107 +747,113 @@
             </clipPath>
           </defs>
 
-          <!-- Tall 'L' + Sweeping Bottom Wave (Crisp White for Dark Footer Contrast) -->
-          <path d="
-            M 12 8
-            H 44
-            V 172
-            C 82 172 118 214 166 214
-            C 198 214 224 198 242 182
-            L 232 226
-            C 208 243 184 251 158 251
-            C 104 251 74 195 34 195
-            H 12
-            V 8 Z
-          " fill="#FFFFFF" />
+          <!-- White Inner Backplate for the 'o' Pin so original blue contrails read clearly -->
+          <circle cx="585" cy="136" r="33" fill="#FFFFFF" />
 
-          <!-- 'u' -->
-          <path d="
-            M 86 95
-            H 114
-            V 143
-            C 114 156 121 163 133 163
-            C 145 163 153 155 153 141
-            V 95
-            H 181
-            V 178
-            H 154
-            V 166
-            C 147 175 136 181 122 181
-            C 99 181 86 167 86 144
-            V 95 Z
-          " fill="#FFFFFF" />
+          <!-- Original #2B527A Wordmark with Clean White Outer Lining -->
+          <g fill="#2B527A" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">
+            <!-- Tall 'L' + Sweeping Bottom Wave -->
+            <path d="
+              M 12 8
+              H 44
+              V 172
+              C 82 172 118 214 166 214
+              C 198 214 224 198 242 182
+              L 232 226
+              C 208 243 184 251 158 251
+              C 104 251 74 195 34 195
+              H 12
+              V 8 Z
+            " />
 
-          <!-- 'x' with signature upper-right curved flourish -->
-          <path d="
-            M 206 95
-            H 239
-            L 262 126
-            L 286 93
-            C 301 73 317 61 341 59
-            L 349 82
-            C 327 84 313 94 298 113
-            L 279 137
-            L 311 178
-            H 278
-            L 259 151
-            L 239 178
-            H 207
-            L 241 135
-            L 206 95 Z
-          " fill="#FFFFFF" />
+            <!-- 'u' -->
+            <path d="
+              M 86 95
+              H 114
+              V 143
+              C 114 156 121 163 133 163
+              C 145 163 153 155 153 141
+              V 95
+              H 181
+              V 178
+              H 154
+              V 166
+              C 147 175 136 181 122 181
+              C 99 181 86 167 86 144
+              V 95 Z
+            " />
 
-          <!-- 'e' -->
-          <path d="
-            M 368 181
-            C 339 181 318 162 318 136
-            C 318 110 339 92 367 92
-            C 396 92 414 111 414 137
-            C 414 140 413.8 143 413.4 145
-            H 346
-            C 349 156 358 162 371 162
-            C 382 162 390 158 397 152
-            L 411 167
-            C 400 176 386 181 368 181 Z
-            M 346 128
-            H 387
-            C 385 117 378 111 367 111
-            C 356 111 349 117 346 128 Z
-          " fill="#FFFFFF" />
+            <!-- 'x' with signature upper-right curved flourish -->
+            <path d="
+              M 206 95
+              H 239
+              L 262 126
+              L 286 93
+              C 301 73 317 61 341 59
+              L 349 82
+              C 327 84 313 94 298 113
+              L 279 137
+              L 311 178
+              H 278
+              L 259 151
+              L 239 178
+              H 207
+              L 241 135
+              L 206 95 Z
+            " />
 
-          <!-- 'c' -->
-          <path d="
-            M 483 181
-            C 453 181 432 162 432 136
-            C 432 110 453 92 483 92
-            C 502 92 517 99 526 111
-            L 506 126
-            C 499 118 492 114 483 114
-            C 469 114 460 123 460 136
-            C 460 150 469 159 483 159
-            C 493 159 500 155 507 147
-            L 526 162
-            C 516 174 502 181 483 181 Z
-          " fill="#FFFFFF" />
+            <!-- 'e' -->
+            <path d="
+              M 368 181
+              C 339 181 318 162 318 136
+              C 318 110 339 92 367 92
+              C 396 92 414 111 414 137
+              C 414 140 413.8 143 413.4 145
+              H 346
+              C 349 156 358 162 371 162
+              C 382 162 390 158 397 152
+              L 411 167
+              C 400 176 386 181 368 181 Z
+              M 346 128
+              H 387
+              C 385 117 378 111 367 111
+              C 356 111 349 117 346 128 Z
+            " />
 
-          <!-- 'o' Map Pin Body (White for contrast on dark footer) -->
-          <g mask="url(#ftPinMask)">
-            <circle cx="585" cy="136" r="53" fill="#FFFFFF" />
-            <path d="M 568 184 L 612 224 L 619 175 Z" fill="#FFFFFF" />
+            <!-- 'c' -->
+            <path d="
+              M 483 181
+              C 453 181 432 162 432 136
+              C 432 110 453 92 483 92
+              C 502 92 517 99 526 111
+              L 506 126
+              C 499 118 492 114 483 114
+              C 469 114 460 123 460 136
+              C 460 150 469 159 483 159
+              C 493 159 500 155 507 147
+              L 526 162
+              C 516 174 502 181 483 181 Z
+            " />
+          </g>
+
+          <!-- 'o' Map Pin Body with Crisp White Lining -->
+          <g mask="url(#ftPinMask)" fill="#2B527A" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke fill">
+            <circle cx="585" cy="136" r="53" />
+            <path d="M 568 184 L 612 224 L 619 175 Z" />
           </g>
 
           <!-- Contrail Rays inside the 'o' Pin -->
           <g clip-path="url(#ftPinInnerClip)">
             <path d="M 604 111 L 550 122 L 552 139 L 605 112.2 Z" fill="url(#ftRayGrad)" />
-            <path d="M 605.5 113 L 551 149 L 563 161 L 606.5 114 Z" fill="#FFFFFF" />
+            <path d="M 605.5 113 L 551 149 L 563 161 L 606.5 114 Z" fill="#4A7E9E" />
             <path d="M 607 114.8 L 572 164 L 590 166 L 608.2 115.5 Z" fill="url(#ftRayGrad)" />
           </g>
 
           <!-- Engine Pods on Airplane -->
-          <path d="M 612 66 L 617.5 60.5 C 619.2 58.8 622 59 623.6 60.8 L 626 63.2 C 627.2 64.6 626.8 66.8 625 67.8 L 622.5 69 Z" fill="#66D1F0" />
-          <path d="M 649 91.2 L 650.2 88.6 C 651.2 86.8 653.4 86.4 655 87.8 L 657.4 90 C 659.2 91.6 659.4 94.4 657.5 96.2 L 652.2 101.6 Z" fill="#00A6D6" />
+          <path d="M 612 66 L 617.5 60.5 C 619.2 58.8 622 59 623.6 60.8 L 626 63.2 C 627.2 64.6 626.8 66.8 625 67.8 L 622.5 69 Z" fill="#00A6D6" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke fill" />
+          <path d="M 649 91.2 L 650.2 88.6 C 651.2 86.8 653.4 86.4 655 87.8 L 657.4 90 C 659.2 91.6 659.4 94.4 657.5 96.2 L 652.2 101.6 Z" fill="#008BB5" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke fill" />
 
-          <!-- Airplane Silhouette -->
+          <!-- Airplane Silhouette with Subtle White Lining -->
           <path d="
             M 666 52
             C 661 50 650 55 641 64
@@ -868,10 +874,10 @@
             L 642.5 80
             L 650 72.5
             C 659 63.5 668 57 666 52 Z
-          " fill="url(#ftPlaneGrad)" />
+          " fill="url(#ftPlaneGrad)" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke fill" />
 
-          <!-- Tagline: TRAVEL AND TOURS -->
-          <text x="244" y="220" fill="#74A9C4" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="26" letter-spacing="5.8">TRAVEL AND TOURS</text>
+          <!-- Tagline: TRAVEL AND TOURS with Crisp White Lining -->
+          <text x="244" y="220" fill="#5892B0" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" paint-order="stroke fill" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="26" letter-spacing="5.8">TRAVEL AND TOURS</text>
         </svg>
       </a>
 
