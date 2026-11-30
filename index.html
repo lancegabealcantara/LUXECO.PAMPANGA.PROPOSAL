@@ -61,93 +61,198 @@
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Brand Identity (Exact Luxeco Pin & Airplane Logo) -->
+      <!-- Brand Identity -->
       <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="w-11 h-12 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-          <svg class="w-11 h-12" viewBox="0 0 200 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Luxeco Travel and Tours Logo">
+        <!-- Standalone Pin & Airplane Emblem -->
+        <div class="w-10 h-11 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-10 h-11" viewBox="0 0 200 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
-              <!-- Airplane Cyan-to-Blue Gradient -->
               <linearGradient id="luxPlaneGrad" x1="105" y1="105" x2="195" y2="5" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#007BB8" />
                 <stop offset="50%" stop-color="#009AD2" />
                 <stop offset="100%" stop-color="#00B5E2" />
               </linearGradient>
-
-              <!-- Outer Contrail Rays Deep Navy-Blue Gradient -->
               <linearGradient id="luxRayGrad" x1="45" y1="135" x2="112" y2="85" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#005596" />
                 <stop offset="100%" stop-color="#007AB8" />
               </linearGradient>
-
-              <!-- Mask for Outer Map Pin: cuts out inner white circle + clean white halo around plane -->
               <mask id="luxPinMask">
                 <rect width="200" height="245" fill="white" />
-                <!-- Inner white circle -->
                 <circle cx="84" cy="108" r="46" fill="black" />
-                <!-- White clearance stroke around the airplane -->
                 <g stroke="black" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="black">
                   <path d="M 196 4 C 189 1 174 8 162 20 L 152 30 L 103 20 L 86 30 L 136 46 L 114 68 L 93 66 C 89.5 65.7 87 69 89.2 71.8 L 109 85 L 122.2 104.8 C 125 107 128.3 104.5 128 101 L 126 80 L 148 58 L 164 108 L 174 91 L 164 42 L 174 32 C 186 20 199 11 196 4 Z" />
                 </g>
               </mask>
-
-              <!-- Mask to clip the 3 contrail rays neatly inside the r=46 inner circle -->
               <clipPath id="luxInnerCircleClip">
                 <circle cx="84" cy="108" r="44.5" />
               </clipPath>
             </defs>
-
-            <!-- 1. Seamless Map Pin Body (Circle + Merged Bottom Pointer) -->
             <g mask="url(#luxPinMask)">
-              <!-- Outer Circle -->
               <circle cx="84" cy="108" r="76" fill="#5E95B1" />
-              <!-- Seamless Overlapping Pointer Cone -->
               <path d="M 38 166 L 84 242 L 130 166 Z" fill="#5E95B1" />
             </g>
-
-            <!-- 2. Three Contrail Rays (Clipped cleanly to inner circle arc) -->
             <g clip-path="url(#luxInnerCircleClip)">
-              <!-- Upper Dark Blue Ray -->
               <path d="M 111 84.5 L 36 99 L 38 122 L 112 86 Z" fill="url(#luxRayGrad)" />
-              <!-- Center Slate-Blue Ray (Connects seamlessly to lower-left pin inner rim) -->
               <path d="M 113 87 L 36 136 L 52 152 L 114.2 88.2 Z" fill="#5E95B1" />
-              <!-- Lower Dark Blue Ray -->
               <path d="M 115 89.2 L 64 156 L 89 158 L 116.5 90 Z" fill="url(#luxRayGrad)" />
             </g>
-
-            <!-- 3. Left & Right Engine Pods (Tucked directly onto wing leading edges) -->
-            <!-- Upper-Left Wing Engine Pod -->
             <path d="M 122 22.8 L 129.5 15.5 C 132 13 135.8 13.2 138 15.6 L 141.2 19 C 143 21 142.4 24 140 25.4 L 136.5 27 Z" fill="#00A6D6" />
-            <!-- Lower-Right Wing Engine Pod -->
             <path d="M 173 57.5 L 174.6 54 C 176 51.6 179 51 181 52.8 L 184.4 56 C 186.8 58.2 187 62 184.5 64.5 L 177.2 72 Z" fill="#008BB5" />
-
-            <!-- 4. Main Airplane Silhouette -->
-            <path d="
-              M 196 4
-              C 189 1 174 8 162 20
-              L 152 30
-              L 103 20
-              L 86 30
-              L 136 46
-              L 114 68
-              L 93 66
-              C 89.5 65.7 87 69 89.2 71.8
-              L 109 85
-              L 122.2 104.8
-              C 125 107 128.3 104.5 128 101
-              L 126 80
-              L 148 58
-              L 164 108
-              L 174 91
-              L 164 42
-              L 174 32
-              C 186 20 199 11 196 4 Z
-            " fill="url(#luxPlaneGrad)" />
+            <path d="M 196 4 C 189 1 174 8 162 20 L 152 30 L 103 20 L 86 30 L 136 46 L 114 68 L 93 66 C 89.5 65.7 87 69 89.2 71.8 L 109 85 L 122.2 104.8 C 125 107 128.3 104.5 128 101 L 126 80 L 148 58 L 164 108 L 174 91 L 164 42 L 174 32 C 186 20 199 11 196 4 Z" fill="url(#luxPlaneGrad)" />
           </svg>
         </div>
-        <div>
-          <span class="font-display font-extrabold text-luxnavy-800 text-lg tracking-tight block leading-none">Luxeco</span>
-          <span class="text-[10px] tracking-[0.18em] text-luxslate-500 font-bold uppercase block mt-0.5">Travel and Tours</span>
-        </div>
+
+        <!-- Full Luxeco Travel and Tours Wordmark Lockup (Matching FINAL LOGO 80x80) -->
+        <svg class="h-11 w-auto" viewBox="0 0 680 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxeco Travel and Tours">
+          <defs>
+            <linearGradient id="wmPlaneGrad" x1="590" y1="125" x2="668" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#007BB8" />
+              <stop offset="50%" stop-color="#009AD2" />
+              <stop offset="100%" stop-color="#00B5E2" />
+            </linearGradient>
+            <linearGradient id="wmRayGrad" x1="548" y1="158" x2="602" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1E4B7A" />
+              <stop offset="100%" stop-color="#007AB8" />
+            </linearGradient>
+            <!-- Mask for the 'o' Map Pin so the white inner circle and plane halo cut cleanly -->
+            <mask id="wmPinMask">
+              <rect x="500" y="30" width="180" height="230" fill="white" />
+              <circle cx="585" cy="136" r="32" fill="black" />
+              <g stroke="black" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round" fill="black">
+                <path d="M 666 52 C 661 50 650 55 641 64 L 634 71 L 598 64 L 586 71 L 622 83 L 606 99 L 591 97.5 C 588.5 97.2 586.5 99.6 588.2 101.6 L 602.5 111.2 L 612.2 125.6 C 614.2 127.2 616.6 125.4 616.4 122.8 L 615 107.6 L 631 91.6 L 642.5 128 L 650 115.6 L 642.5 80 L 650 72.5 C 659 63.5 668 57 666 52 Z" />
+              </g>
+            </mask>
+            <clipPath id="wmPinInnerClip">
+              <circle cx="585" cy="136" r="30.8" />
+            </clipPath>
+          </defs>
+
+          <!-- Tall 'L' + Sweeping Bottom Wave -->
+          <path d="
+            M 12 8
+            H 44
+            V 172
+            C 82 172 118 214 166 214
+            C 198 214 224 198 242 182
+            L 232 226
+            C 208 243 184 251 158 251
+            C 104 251 74 195 34 195
+            H 12
+            V 8 Z
+          " fill="#2B527A" />
+
+          <!-- 'u' -->
+          <path d="
+            M 86 95
+            H 114
+            V 143
+            C 114 156 121 163 133 163
+            C 145 163 153 155 153 141
+            V 95
+            H 181
+            V 178
+            H 154
+            V 166
+            C 147 175 136 181 122 181
+            C 99 181 86 167 86 144
+            V 95 Z
+          " fill="#2B527A" />
+
+          <!-- 'x' with signature upper-right curved flourish -->
+          <path d="
+            M 206 95
+            H 239
+            L 262 126
+            L 286 93
+            C 301 73 317 61 341 59
+            L 349 82
+            C 327 84 313 94 298 113
+            L 279 137
+            L 311 178
+            H 278
+            L 259 151
+            L 239 178
+            H 207
+            L 241 135
+            L 206 95 Z
+          " fill="#2B527A" />
+
+          <!-- 'e' -->
+          <path d="
+            M 368 181
+            C 339 181 318 162 318 136
+            C 318 110 339 92 367 92
+            C 396 92 414 111 414 137
+            C 414 140 413.8 143 413.4 145
+            H 346
+            C 349 156 358 162 371 162
+            C 382 162 390 158 397 152
+            L 411 167
+            C 400 176 386 181 368 181 Z
+            M 346 128
+            H 387
+            C 385 117 378 111 367 111
+            C 356 111 349 117 346 128 Z
+          " fill="#2B527A" />
+
+          <!-- 'c' -->
+          <path d="
+            M 483 181
+            C 453 181 432 162 432 136
+            C 432 110 453 92 483 92
+            C 502 92 517 99 526 111
+            L 506 126
+            C 499 118 492 114 483 114
+            C 469 114 460 123 460 136
+            C 460 150 469 159 483 159
+            C 493 159 500 155 507 147
+            L 526 162
+            C 516 174 502 181 483 181 Z
+          " fill="#2B527A" />
+
+          <!-- 'o' Map Pin Body (Tilted pointer toward bottom-right) -->
+          <g mask="url(#wmPinMask)">
+            <circle cx="585" cy="136" r="53" fill="#2B527A" />
+            <path d="M 568 184 L 612 224 L 619 175 Z" fill="#2B527A" />
+          </g>
+
+          <!-- Contrail Rays inside the 'o' Pin -->
+          <g clip-path="url(#wmPinInnerClip)">
+            <path d="M 604 111 L 550 122 L 552 139 L 605 112.2 Z" fill="url(#wmRayGrad)" />
+            <path d="M 605.5 113 L 551 149 L 563 161 L 606.5 114 Z" fill="#4A7E9E" />
+            <path d="M 607 114.8 L 572 164 L 590 166 L 608.2 115.5 Z" fill="url(#wmRayGrad)" />
+          </g>
+
+          <!-- Engine Pods on Airplane -->
+          <path d="M 612 66 L 617.5 60.5 C 619.2 58.8 622 59 623.6 60.8 L 626 63.2 C 627.2 64.6 626.8 66.8 625 67.8 L 622.5 69 Z" fill="#00A6D6" />
+          <path d="M 649 91.2 L 650.2 88.6 C 651.2 86.8 653.4 86.4 655 87.8 L 657.4 90 C 659.2 91.6 659.4 94.4 657.5 96.2 L 652.2 101.6 Z" fill="#008BB5" />
+
+          <!-- Airplane Silhouette -->
+          <path d="
+            M 666 52
+            C 661 50 650 55 641 64
+            L 634 71
+            L 598 64
+            L 586 71
+            L 622 83
+            L 606 99
+            L 591 97.5
+            C 588.5 97.2 586.5 99.6 588.2 101.6
+            L 602.5 111.2
+            L 612.2 125.6
+            C 614.2 127.2 616.6 125.4 616.4 122.8
+            L 615 107.6
+            L 631 91.6
+            L 642.5 128
+            L 650 115.6
+            L 642.5 80
+            L 650 72.5
+            C 659 63.5 668 57 666 52 Z
+          " fill="url(#wmPlaneGrad)" />
+
+          <!-- Tagline: TRAVEL AND TOURS -->
+          <text x="244" y="220" fill="#5892B0" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="26" letter-spacing="5.8">TRAVEL AND TOURS</text>
+        </svg>
       </a>
 
       <!-- Desktop Navigation -->
