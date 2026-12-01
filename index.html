@@ -126,7 +126,7 @@
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#highlights" class="hover:text-luxcyan-600 transition-colors">Tour Highlights</a>
-        <a href="#packages" class="hover:text-luxcyan-600 transition-colors">3-Tier Packages</a>
+        <a href="#packages" class="hover:text-luxcyan-600 transition-colors">Package Options</a>
         <a href="#itinerary" class="hover:text-luxcyan-600 transition-colors">Schedule</a>
         <a href="#logistics" class="hover:text-luxcyan-600 transition-colors">Group Logistics</a>
         <a href="#inclusions" class="hover:text-luxcyan-600 transition-colors">Inclusions</a>
@@ -172,7 +172,7 @@
           <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
             <a href="#packages" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-luxcyan-500 hover:bg-luxcyan-400 text-luxnavy-950 font-bold text-sm shadow-lg shadow-luxnavy-950/50 transition-all">
               <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Compare 3 Package Tiers</span>
+              <span>Compare 4 Package Options</span>
             </a>
             <a href="#credentials" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all">
               <i data-lucide="shield-check" class="w-4 h-4 text-luxcyan-400"></i>
@@ -335,15 +335,17 @@
 
         <!-- Interactive Filter Tabs -->
         <div class="flex flex-wrap gap-2 no-print" role="tablist">
-          <button onclick="switchPackageTab('tier2')" id="tab-tier2" class="tab-btn tab-active px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-            Tier 2: Signature Route (Recommended)
+          <button onclick="switchPackageTab('Option A')" id="tab-tier2" class="tab-btn tab-active px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Option A          </button>
+          <button onclick="switchPackageTab('Option B')" id="tab-tier1" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Option B          </button>
+          <button onclick="switchPackageTab('Option C')" id="tab-tier3" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Option C
           </button>
-          <button onclick="switchPackageTab('tier1')" id="tab-tier1" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-            Tier 1: Essential Budget
+ <button onclick="switchPackageTab('Option D')" id="tab-tier1" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Option D
           </button>
-          <button onclick="switchPackageTab('tier3')" id="tab-tier3" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-            Tier 3: Culinary Immersion+
-          </button>
+
         </div>
       </div>
 
