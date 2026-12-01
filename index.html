@@ -54,6 +54,11 @@
       color: #ffffff;
       border-color: #1E436D;
     }
+    .doc-filter-active {
+      background-color: #1E436D;
+      color: #ffffff;
+      border-color: #1E436D;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-luxcyan-500 selection:text-white">
@@ -75,7 +80,6 @@
               <stop offset="0%" stop-color="#1E4B7A" />
               <stop offset="100%" stop-color="#007AB8" />
             </linearGradient>
-            <!-- Mask for the 'o' Map Pin so the inner circle and plane halo cut cleanly -->
             <mask id="wmPinMask">
               <rect x="500" y="30" width="180" height="230" fill="white" />
               <circle cx="585" cy="136" r="32" fill="black" />
@@ -89,129 +93,32 @@
           </defs>
 
           <!-- Tall 'L' + Sweeping Bottom Wave -->
-          <path d="
-            M 12 8
-            H 44
-            V 172
-            C 82 172 118 214 166 214
-            C 198 214 224 198 242 182
-            L 232 226
-            C 208 243 184 251 158 251
-            C 104 251 74 195 34 195
-            H 12
-            V 8 Z
-          " fill="#2B527A" />
-
+          <path d="M 12 8 H 44 V 172 C 82 172 118 214 166 214 C 198 214 224 198 242 182 L 232 226 C 208 243 184 251 158 251 C 104 251 74 195 34 195 H 12 V 8 Z" fill="#2B527A" />
           <!-- 'u' -->
-          <path d="
-            M 86 95
-            H 114
-            V 143
-            C 114 156 121 163 133 163
-            C 145 163 153 155 153 141
-            V 95
-            H 181
-            V 178
-            H 154
-            V 166
-            C 147 175 136 181 122 181
-            C 99 181 86 167 86 144
-            V 95 Z
-          " fill="#2B527A" />
-
-          <!-- 'x' with signature upper-right curved flourish -->
-          <path d="
-            M 206 95
-            H 239
-            L 262 126
-            L 286 93
-            C 301 73 317 61 341 59
-            L 349 82
-            C 327 84 313 94 298 113
-            L 279 137
-            L 311 178
-            H 278
-            L 259 151
-            L 239 178
-            H 207
-            L 241 135
-            L 206 95 Z
-          " fill="#2B527A" />
-
+          <path d="M 86 95 H 114 V 143 C 114 156 121 163 133 163 C 145 163 153 155 153 141 V 95 H 181 V 178 H 154 V 166 C 147 175 136 181 122 181 C 99 181 86 167 86 144 V 95 Z" fill="#2B527A" />
+          <!-- 'x' -->
+          <path d="M 206 95 H 239 L 262 126 L 286 93 C 301 73 317 61 341 59 L 349 82 C 327 84 313 94 298 113 L 279 137 L 311 178 H 278 L 259 151 L 239 178 H 207 L 241 135 L 206 95 Z" fill="#2B527A" />
           <!-- 'e' -->
-          <path d="
-            M 368 181
-            C 339 181 318 162 318 136
-            C 318 110 339 92 367 92
-            C 396 92 414 111 414 137
-            C 414 140 413.8 143 413.4 145
-            H 346
-            C 349 156 358 162 371 162
-            C 382 162 390 158 397 152
-            L 411 167
-            C 400 176 386 181 368 181 Z
-            M 346 128
-            H 387
-            C 385 117 378 111 367 111
-            C 356 111 349 117 346 128 Z
-          " fill="#2B527A" />
-
+          <path d="M 368 181 C 339 181 318 162 318 136 C 318 110 339 92 367 92 C 396 92 414 111 414 137 C 414 140 413.8 143 413.4 145 H 346 C 349 156 358 162 371 162 C 382 162 390 158 397 152 L 411 167 C 400 176 386 181 368 181 Z M 346 128 H 387 C 385 117 378 111 367 111 C 356 111 349 117 346 128 Z" fill="#2B527A" />
           <!-- 'c' -->
-          <path d="
-            M 483 181
-            C 453 181 432 162 432 136
-            C 432 110 453 92 483 92
-            C 502 92 517 99 526 111
-            L 506 126
-            C 499 118 492 114 483 114
-            C 469 114 460 123 460 136
-            C 460 150 469 159 483 159
-            C 493 159 500 155 507 147
-            L 526 162
-            C 516 174 502 181 483 181 Z
-          " fill="#2B527A" />
-
-          <!-- 'o' Map Pin Body (Tilted pointer toward bottom-right) -->
+          <path d="M 483 181 C 453 181 432 162 432 136 C 432 110 453 92 483 92 C 502 92 517 99 526 111 L 506 126 C 499 118 492 114 483 114 C 469 114 460 123 460 136 C 460 150 469 159 483 159 C 493 159 500 155 507 147 L 526 162 C 516 174 502 181 483 181 Z" fill="#2B527A" />
+          <!-- 'o' Map Pin Body -->
           <g mask="url(#wmPinMask)">
             <circle cx="585" cy="136" r="53" fill="#2B527A" />
             <path d="M 568 184 L 612 224 L 619 175 Z" fill="#2B527A" />
           </g>
-
-          <!-- Contrail Rays inside the 'o' Pin -->
+          <!-- Contrail Rays -->
           <g clip-path="url(#wmPinInnerClip)">
             <path d="M 604 111 L 550 122 L 552 139 L 605 112.2 Z" fill="url(#wmRayGrad)" />
             <path d="M 605.5 113 L 551 149 L 563 161 L 606.5 114 Z" fill="#4A7E9E" />
             <path d="M 607 114.8 L 572 164 L 590 166 L 608.2 115.5 Z" fill="url(#wmRayGrad)" />
           </g>
-
-          <!-- Engine Pods on Airplane -->
+          <!-- Engine Pods -->
           <path d="M 612 66 L 617.5 60.5 C 619.2 58.8 622 59 623.6 60.8 L 626 63.2 C 627.2 64.6 626.8 66.8 625 67.8 L 622.5 69 Z" fill="#00A6D6" />
           <path d="M 649 91.2 L 650.2 88.6 C 651.2 86.8 653.4 86.4 655 87.8 L 657.4 90 C 659.2 91.6 659.4 94.4 657.5 96.2 L 652.2 101.6 Z" fill="#008BB5" />
-
           <!-- Airplane Silhouette -->
-          <path d="
-            M 666 52
-            C 661 50 650 55 641 64
-            L 634 71
-            L 598 64
-            L 586 71
-            L 622 83
-            L 606 99
-            L 591 97.5
-            C 588.5 97.2 586.5 99.6 588.2 101.6
-            L 602.5 111.2
-            L 612.2 125.6
-            C 614.2 127.2 616.6 125.4 616.4 122.8
-            L 615 107.6
-            L 631 91.6
-            L 642.5 128
-            L 650 115.6
-            L 642.5 80
-            L 650 72.5
-            C 659 63.5 668 57 666 52 Z
-          " fill="url(#wmPlaneGrad)" />
-
-          <!-- Tagline: TRAVEL AND TOURS -->
+          <path d="M 666 52 C 661 50 650 55 641 64 L 634 71 L 598 64 L 586 71 L 622 83 L 606 99 L 591 97.5 C 588.5 97.2 586.5 99.6 588.2 101.6 L 602.5 111.2 L 612.2 125.6 C 614.2 127.2 616.6 125.4 616.4 122.8 L 615 107.6 L 631 91.6 L 642.5 128 L 650 115.6 L 642.5 80 L 650 72.5 C 659 63.5 668 57 666 52 Z" fill="url(#wmPlaneGrad)" />
+          <!-- Tagline -->
           <text x="244" y="220" fill="#5892B0" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="26" letter-spacing="5.8">TRAVEL AND TOURS</text>
         </svg>
       </a>
@@ -222,21 +129,23 @@
         <a href="#packages" class="hover:text-luxcyan-600 transition-colors">3-Tier Packages</a>
         <a href="#itinerary" class="hover:text-luxcyan-600 transition-colors">Schedule</a>
         <a href="#logistics" class="hover:text-luxcyan-600 transition-colors">Group Logistics</a>
-        <a href="#inclusions" class="hover:text-luxcyan-600 transition-colors">Inclusions &amp; Terms</a>
+        <a href="#inclusions" class="hover:text-luxcyan-600 transition-colors">Inclusions</a>
+        <a href="#credentials" class="hover:text-luxcyan-600 transition-colors inline-flex items-center gap-1.5 text-luxnavy-800 font-semibold">
+          <i data-lucide="badge-check" class="w-4 h-4 text-luxcyan-500"></i>
+          <span>Permits &amp; Docs</span>
+        </a>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section id="top" class="relative overflow-hidden bg-gradient-to-br from-luxnavy-950 via-luxnavy-900 to-luxnavy-800 text-white py-16 sm:py-24">
-    <!-- Subtle Geometric Background Pattern in Brand Cyan -->
     <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#00A6D6 1.25px, transparent 1.25px); background-size: 26px 26px;"></div>
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Left Content -->
         <div class="lg:col-span-8 space-y-6">
-          <!-- Educational Proposal Pill -->
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-luxcyan-500/15 border border-luxcyan-400/35 text-luxcyan-400 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-luxcyan-400 animate-pulse"></span>
             <span>Curated Academic Immersion • 22 Students + 3–5 Faculty Members</span>
@@ -251,8 +160,9 @@
               Pampanga Culinary Immersion
             </h1>
             <h2 class="text-base sm:text-xl font-medium text-slate-200">
-              Prepared by <span class="text-luxcyan-400 font-bold">Luxeco Travel and Tours</span> <span class="text-luxslate-400 mx-1"></span> 
-	</h2></div>
+              Prepared by <span class="text-luxcyan-400 font-bold">Luxeco Travel and Tours</span>
+            </h2>
+          </div>
 
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
             Discover Pampanga through its celebrated Kapampangan cuisine, heritage recipes, traditional cooking techniques, and local culture. This full-day experience combines a reservation-based culinary activity with selected heritage, church, and pasalubong stops. Guests may choose from two culinary experiences, with optional side trips depending on schedule, access, and traffic.
@@ -264,9 +174,9 @@
               <i data-lucide="layers" class="w-4 h-4"></i>
               <span>Compare 3 Package Tiers</span>
             </a>
-            <a href="#itinerary" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all">
-              <i data-lucide="clock" class="w-4 h-4 text-luxcyan-400"></i>
-              <span>View Full Timetable</span>
+            <a href="#credentials" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all">
+              <i data-lucide="shield-check" class="w-4 h-4 text-luxcyan-400"></i>
+              <span>Verify Business Permits</span>
             </a>
             <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-transparent hover:bg-white/10 border border-luxslate-500/50 text-slate-200 font-medium text-sm transition-all cursor-pointer">
               <i data-lucide="printer" class="w-4 h-4"></i>
@@ -275,7 +185,7 @@
           </div>
         </div>
 
-        <!-- Right Quick-Stats Card (Academic Group Snapshot) -->
+        <!-- Right Quick-Stats Card -->
         <div class="lg:col-span-4">
           <div class="bg-luxnavy-950/75 backdrop-blur-md border border-luxslate-500/40 rounded-2xl p-6 space-y-5 shadow-xl">
             <div class="flex items-center justify-between border-b border-luxslate-500/30 pb-3">
@@ -319,8 +229,8 @@
                   <i data-lucide="award" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="font-semibold text-white">Official Business &amp; Tax Docs</p>
-                  <p class="text-slate-300 text-xs">DTI-registered, Mayor’s Permit, BIR ORs &amp; Certificates</p>
+                  <p class="font-semibold text-white">2026 Verified Business Docs</p>
+                  <p class="text-slate-300 text-xs">Mayor’s Permit #06505, DTI BN #6185713 &amp; BIR Form 2303</p>
                 </div>
               </div>
             </div>
@@ -432,7 +342,7 @@
 
       <!-- Tab Content Panels -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <!-- Panel 2: Signature Visit Central Luzon Flow (Default Active) -->
+        <!-- Panel 2: Signature Visit Central Luzon Flow -->
         <div id="panel-tier2" class="pkg-panel space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
@@ -468,7 +378,7 @@
           </div>
         </div>
 
-        <!-- Panel 1: Essential Heritage Route (Budget / High-Capacity Alternative) -->
+        <!-- Panel 1: Essential Heritage Route -->
         <div id="panel-tier1" class="pkg-panel hidden space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
@@ -504,7 +414,7 @@
           </div>
         </div>
 
-        <!-- Panel 3: Culinary Immersion Plus (Upgraded Academic Workshop Tier) -->
+        <!-- Panel 3: Culinary Immersion Plus -->
         <div id="panel-tier3" class="pkg-panel hidden space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
@@ -696,7 +606,7 @@
           <ul class="space-y-3 text-sm text-slate-600">
             <li class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-luxslate-500 mt-2 shrink-0"></span>
-              <span><strong>Registered Agency Documentation:</strong> Fully registered with DTI, valid Mayor’s/Business Permit, and BIR Official Receipts (OR) available for school accounting and liquidation.</span>
+              <span><strong>Registered Agency Documentation:</strong> Fully registered with DTI, valid 2026 Mayor’s/Business Permit, and BIR Form 2303 / Official Receipts available for school accounting and liquidation.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-luxslate-500 mt-2 shrink-0"></span>
@@ -704,7 +614,7 @@
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-luxslate-500 mt-2 shrink-0"></span>
-              <span><strong>Reservation &amp; Payment Schedule:</strong> Reserve at least 21 days prior; 50% down payment upon contract signing, 50% balance payable 7 days before tour date with Official Receipt (OR).</span>
+              <span><strong>Reservation &amp; Payment Schedule:</strong> Reserve at least 21 days prior; 50% down payment upon contract signing, 50% balance payable 7 days before tour date with Official Receipt.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-luxslate-500 mt-2 shrink-0"></span>
@@ -715,12 +625,291 @@
       </div>
     </section>
 
+    <!-- 6. Interactive Business Permits & Legal Credentials Section -->
+    <section id="credentials" class="space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-luxcyan-600">Verified Legal Compliance &amp; Accreditation</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-luxnavy-900 mt-1">Business Permits &amp; Official Registrations</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            For institutional due diligence and school procurement compliance, click any official certificate below to inspect full-resolution scanned permits and registration numbers.
+          </p>
+        </div>
+
+        <!-- Interactive Document Filter & Action Controls -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="filterDocuments('all')" id="doc-btn-all" class="doc-filter-btn doc-filter-active px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold transition-all cursor-pointer">
+            All Documents (3)
+          </button>
+          <button onclick="filterDocuments('mayor')" id="doc-btn-mayor" class="doc-filter-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-all cursor-pointer">
+            Mayor’s Permit 2026
+          </button>
+          <button onclick="filterDocuments('dti')" id="doc-btn-dti" class="doc-filter-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-all cursor-pointer">
+            DTI Registration
+          </button>
+          <button onclick="filterDocuments('bir')" id="doc-btn-bir" class="doc-filter-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-all cursor-pointer">
+            BIR Form 2303
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Document Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: 2026 Mayor's Permit (image_fb8746.jpg) -->
+        <article data-doc-category="mayor" class="doc-card group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-luxcyan-500/60 transition-all overflow-hidden flex flex-col">
+          <!-- Interactive Thumbnail Preview -->
+          <div onclick="openDocModal(0)" class="relative h-60 bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-200">
+            <img src="image_fb8746.jpg" alt="2026 Mayor's Permit - City of San Pablo for Luxeco Travel and Tours" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-luxnavy-950/75 via-luxnavy-950/15 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+
+            <!-- Top Status Pill -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/95 text-white text-[11px] font-bold shadow-sm">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                <span>Active 2026 Renewal</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-luxnavy-950/85 text-luxcyan-400 font-mono text-[11px] font-bold">
+                #06505
+              </span>
+            </div>
+
+            <!-- Bottom Hover Prompt -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+              <span class="text-xs font-semibold">City of San Pablo, Laguna</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-luxcyan-500 text-luxnavy-950 text-xs font-bold shadow">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                <span>Inspect</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Metadata Details -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-luxcyan-600">Office of the City Mayor (BPLO)</div>
+              <h3 class="font-display font-bold text-lg text-luxnavy-900">2026 Business &amp; Mayor’s Permit</h3>
+              <dl class="space-y-1.5 text-xs text-slate-600 pt-1">
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">Permit No.:</dt>
+                  <dd class="font-mono font-semibold text-slate-800">2026-06505</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">Business ID (BIN):</dt>
+                  <dd class="font-mono font-semibold text-slate-800">0403424-2024-0010829</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">Line of Business:</dt>
+                  <dd class="font-semibold text-slate-800 text-right">79110 – Travel Agency Activities</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-400">Registered Office:</dt>
+                  <dd class="font-medium text-slate-700 text-right">San Francisco, San Pablo City</dd>
+                </div>
+              </dl>
+            </div>
+
+            <button onclick="openDocModal(0)" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-luxnavy-800 text-luxnavy-900 hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer no-print">
+              <i data-lucide="file-search" class="w-4 h-4"></i>
+              <span>View Full Mayor’s Permit</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: DTI Business Name Registration (image_fb876b.jpg) -->
+        <article data-doc-category="dti" class="doc-card group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-luxcyan-500/60 transition-all overflow-hidden flex flex-col">
+          <!-- Interactive Thumbnail Preview -->
+          <div onclick="openDocModal(1)" class="relative h-60 bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-200">
+            <img src="image_fb876b.jpg" alt="DTI Certificate of Business Name Registration for Luxeco Travel and Tours" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-luxnavy-950/75 via-luxnavy-950/15 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+
+            <!-- Top Status Pill -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/95 text-white text-[11px] font-bold shadow-sm">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                <span>Valid Until May 2029</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-luxnavy-950/85 text-luxcyan-400 font-mono text-[11px] font-bold">
+                National Scope
+              </span>
+            </div>
+
+            <!-- Bottom Hover Prompt -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+              <span class="text-xs font-semibold">Department of Trade &amp; Industry</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-luxcyan-500 text-luxnavy-950 text-xs font-bold shadow">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                <span>Inspect</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Metadata Details -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-luxcyan-600">Department of Trade and Industry</div>
+              <h3 class="font-display font-bold text-lg text-luxnavy-900">Certificate of Business Name</h3>
+              <dl class="space-y-1.5 text-xs text-slate-600 pt-1">
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">Business Name No.:</dt>
+                  <dd class="font-mono font-semibold text-slate-800">6185713</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">Territorial Scope:</dt>
+                  <dd class="font-semibold text-slate-800">NATIONAL</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">Validity Period:</dt>
+                  <dd class="font-semibold text-slate-800">29 May 2024 – 29 May 2029</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-400">Registered Proprietor:</dt>
+                  <dd class="font-medium text-slate-700 text-right">Ma Janica Catada Alcantara</dd>
+                </div>
+              </dl>
+            </div>
+
+            <button onclick="openDocModal(1)" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-luxnavy-800 text-luxnavy-900 hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer no-print">
+              <i data-lucide="file-search" class="w-4 h-4"></i>
+              <span>View Full DTI Certificate</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: BIR Certificate of Registration Form 2303 (image_fb87a3.jpg) -->
+        <article data-doc-category="bir" class="doc-card group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-luxcyan-500/60 transition-all overflow-hidden flex flex-col">
+          <!-- Interactive Thumbnail Preview -->
+          <div onclick="openDocModal(2)" class="relative h-60 bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-200">
+            <img src="image_fb87a3.jpg" alt="BIR Form 2303 Certificate of Registration for Luxeco Travel and Tours" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-luxnavy-950/75 via-luxnavy-950/15 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+
+            <!-- Top Status Pill -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/95 text-white text-[11px] font-bold shadow-sm">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                <span>BIR Registered</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-luxnavy-950/85 text-luxcyan-400 font-mono text-[11px] font-bold">
+                Form 2303
+              </span>
+            </div>
+
+            <!-- Bottom Hover Prompt -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+              <span class="text-xs font-semibold">RDO No. 055 – San Pablo City</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-luxcyan-500 text-luxnavy-950 text-xs font-bold shadow">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                <span>Inspect</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Metadata Details -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-luxcyan-600">Bureau of Internal Revenue</div>
+              <h3 class="font-display font-bold text-lg text-luxnavy-900">BIR Certificate of Registration</h3>
+              <dl class="space-y-1.5 text-xs text-slate-600 pt-1">
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">TIN &amp; Branch:</dt>
+                  <dd class="font-mono font-semibold text-slate-800">440-341-876-00001</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">OCN:</dt>
+                  <dd class="font-mono font-semibold text-slate-800">055RC2024000002777</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <dt class="text-slate-400">PSIC Primary:</dt>
+                  <dd class="font-semibold text-slate-800 text-right">79110 – Travel Agency Activities</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-400">Registration Date:</dt>
+                  <dd class="font-medium text-slate-700">June 3, 2024</dd>
+                </div>
+              </dl>
+            </div>
+
+            <button onclick="openDocModal(2)" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-luxnavy-800 text-luxnavy-900 hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer no-print">
+              <i data-lucide="file-search" class="w-4 h-4"></i>
+              <span>View Full BIR Form 2303</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Verification Summary Bar for School Accounting / Liquidation -->
+      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-luxnavy-800 text-luxcyan-400 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-luxnavy-900">Ready for University &amp; School Vendor Accreditation</p>
+            <p class="text-xs text-slate-600">Certified true copies, official BIR receipts/invoices, and notarized tour contracts are furnished upon proposal approval.</p>
+          </div>
+        </div>
+        <button onclick="copyVerificationDetails(this)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-luxnavy-800 text-luxnavy-900 hover:text-white border border-slate-300 text-xs font-semibold inline-flex items-center gap-2 transition-all shrink-0 cursor-pointer no-print">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy Registration Details</span>
+        </button>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Interactive Lightbox Modal for Inspecting Business Permits -->
+  <div id="docLightboxModal" class="fixed inset-0 z-50 hidden bg-luxnavy-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 no-print" role="dialog" aria-modal="true" aria-labelledby="modalDocTitle">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-6 py-4 bg-luxnavy-900 text-white flex items-center justify-between gap-4 border-b border-luxslate-600/30">
+        <div class="min-w-0">
+          <span id="modalDocBadge" class="text-[11px] font-bold uppercase tracking-wider text-luxcyan-400">Official Credential</span>
+          <h3 id="modalDocTitle" class="font-display font-bold text-base sm:text-lg truncate">Document Title</h3>
+        </div>
+
+        <!-- Zoom & Close Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="adjustDocZoom(-0.25)" title="Zoom Out" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+            <i data-lucide="zoom-out" class="w-4 h-4"></i>
+          </button>
+          <span id="modalZoomLabel" class="text-xs font-mono px-2 text-slate-200 hidden sm:inline">100%</span>
+          <button onclick="adjustDocZoom(0.25)" title="Zoom In" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          </button>
+          <button onclick="resetDocZoom()" title="Reset Zoom" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer">
+            Reset
+          </button>
+          <button onclick="closeDocModal()" title="Close Viewer" class="p-2 rounded-lg bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white transition-colors ml-1 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Zoomable Image Viewport -->
+      <div class="flex-1 overflow-auto bg-slate-900/95 p-4 sm:p-6 flex items-start justify-center">
+        <img id="modalDocImage" src="" alt="Scanned Official Document" class="max-w-full h-auto rounded-lg shadow-2xl transition-transform duration-200 origin-top" style="transform: scale(1);" />
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <p id="modalDocMeta" class="text-slate-600 font-medium text-center sm:text-left">Document Metadata</p>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateDocModal(-1)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Previous</span>
+          </button>
+          <button onclick="navigateDocModal(1)" class="px-3.5 py-2 rounded-xl bg-luxnavy-800 hover:bg-luxnavy-700 text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <span>Next Document</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="bg-luxnavy-950 text-slate-300 border-t border-luxslate-600/30 py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <!-- High-Contrast Reversed Luxeco Travel and Tours Logo for Dark Footer -->
+      <!-- High-Contrast Reversed Luxeco Travel and Tours Logo -->
       <a href="#top" class="flex items-center group" aria-label="Luxeco Travel and Tours">
         <svg class="h-12 w-auto transition-transform duration-200 group-hover:scale-105" viewBox="0 0 680 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxeco Travel and Tours">
           <defs>
@@ -733,7 +922,6 @@
               <stop offset="0%" stop-color="#008BB5" />
               <stop offset="100%" stop-color="#33BBE3" />
             </linearGradient>
-            <!-- Mask for the 'o' Map Pin so the dark footer inner circle and plane halo cut cleanly -->
             <mask id="ftPinMask">
               <rect x="500" y="30" width="180" height="230" fill="white" />
               <circle cx="585" cy="136" r="32" fill="black" />
@@ -746,136 +934,29 @@
             </clipPath>
           </defs>
 
-          <!-- Tall 'L' + Sweeping Bottom Wave (Crisp White for Dark Footer Contrast) -->
-          <path d="
-            M 12 8
-            H 44
-            V 172
-            C 82 172 118 214 166 214
-            C 198 214 224 198 242 182
-            L 232 226
-            C 208 243 184 251 158 251
-            C 104 251 74 195 34 195
-            H 12
-            V 8 Z
-          " fill="#FFFFFF" />
-
-          <!-- 'u' -->
-          <path d="
-            M 86 95
-            H 114
-            V 143
-            C 114 156 121 163 133 163
-            C 145 163 153 155 153 141
-            V 95
-            H 181
-            V 178
-            H 154
-            V 166
-            C 147 175 136 181 122 181
-            C 99 181 86 167 86 144
-            V 95 Z
-          " fill="#FFFFFF" />
-
-          <!-- 'x' with signature upper-right curved flourish -->
-          <path d="
-            M 206 95
-            H 239
-            L 262 126
-            L 286 93
-            C 301 73 317 61 341 59
-            L 349 82
-            C 327 84 313 94 298 113
-            L 279 137
-            L 311 178
-            H 278
-            L 259 151
-            L 239 178
-            H 207
-            L 241 135
-            L 206 95 Z
-          " fill="#FFFFFF" />
-
-          <!-- 'e' -->
-          <path d="
-            M 368 181
-            C 339 181 318 162 318 136
-            C 318 110 339 92 367 92
-            C 396 92 414 111 414 137
-            C 414 140 413.8 143 413.4 145
-            H 346
-            C 349 156 358 162 371 162
-            C 382 162 390 158 397 152
-            L 411 167
-            C 400 176 386 181 368 181 Z
-            M 346 128
-            H 387
-            C 385 117 378 111 367 111
-            C 356 111 349 117 346 128 Z
-          " fill="#FFFFFF" />
-
-          <!-- 'c' -->
-          <path d="
-            M 483 181
-            C 453 181 432 162 432 136
-            C 432 110 453 92 483 92
-            C 502 92 517 99 526 111
-            L 506 126
-            C 499 118 492 114 483 114
-            C 469 114 460 123 460 136
-            C 460 150 469 159 483 159
-            C 493 159 500 155 507 147
-            L 526 162
-            C 516 174 502 181 483 181 Z
-          " fill="#FFFFFF" />
-
-          <!-- 'o' Map Pin Body (White for contrast on dark footer) -->
+          <path d="M 12 8 H 44 V 172 C 82 172 118 214 166 214 C 198 214 224 198 242 182 L 232 226 C 208 243 184 251 158 251 C 104 251 74 195 34 195 H 12 V 8 Z" fill="#FFFFFF" />
+          <path d="M 86 95 H 114 V 143 C 114 156 121 163 133 163 C 145 163 153 155 153 141 V 95 H 181 V 178 H 154 V 166 C 147 175 136 181 122 181 C 99 181 86 167 86 144 V 95 Z" fill="#FFFFFF" />
+          <path d="M 206 95 H 239 L 262 126 L 286 93 C 301 73 317 61 341 59 L 349 82 C 327 84 313 94 298 113 L 279 137 L 311 178 H 278 L 259 151 L 239 178 H 207 L 241 135 L 206 95 Z" fill="#FFFFFF" />
+          <path d="M 368 181 C 339 181 318 162 318 136 C 318 110 339 92 367 92 C 396 92 414 111 414 137 C 414 140 413.8 143 413.4 145 H 346 C 349 156 358 162 371 162 C 382 162 390 158 397 152 L 411 167 C 400 176 386 181 368 181 Z M 346 128 H 387 C 385 117 378 111 367 111 C 356 111 349 117 346 128 Z" fill="#FFFFFF" />
+          <path d="M 483 181 C 453 181 432 162 432 136 C 432 110 453 92 483 92 C 502 92 517 99 526 111 L 506 126 C 499 118 492 114 483 114 C 469 114 460 123 460 136 C 460 150 469 159 483 159 C 493 159 500 155 507 147 L 526 162 C 516 174 502 181 483 181 Z" fill="#FFFFFF" />
           <g mask="url(#ftPinMask)">
             <circle cx="585" cy="136" r="53" fill="#FFFFFF" />
             <path d="M 568 184 L 612 224 L 619 175 Z" fill="#FFFFFF" />
           </g>
-
-          <!-- Contrail Rays inside the 'o' Pin -->
           <g clip-path="url(#ftPinInnerClip)">
             <path d="M 604 111 L 550 122 L 552 139 L 605 112.2 Z" fill="url(#ftRayGrad)" />
             <path d="M 605.5 113 L 551 149 L 563 161 L 606.5 114 Z" fill="#FFFFFF" />
             <path d="M 607 114.8 L 572 164 L 590 166 L 608.2 115.5 Z" fill="url(#ftRayGrad)" />
           </g>
-
-          <!-- Engine Pods on Airplane -->
           <path d="M 612 66 L 617.5 60.5 C 619.2 58.8 622 59 623.6 60.8 L 626 63.2 C 627.2 64.6 626.8 66.8 625 67.8 L 622.5 69 Z" fill="#66D1F0" />
           <path d="M 649 91.2 L 650.2 88.6 C 651.2 86.8 653.4 86.4 655 87.8 L 657.4 90 C 659.2 91.6 659.4 94.4 657.5 96.2 L 652.2 101.6 Z" fill="#00A6D6" />
-
-          <!-- Airplane Silhouette -->
-          <path d="
-            M 666 52
-            C 661 50 650 55 641 64
-            L 634 71
-            L 598 64
-            L 586 71
-            L 622 83
-            L 606 99
-            L 591 97.5
-            C 588.5 97.2 586.5 99.6 588.2 101.6
-            L 602.5 111.2
-            L 612.2 125.6
-            C 614.2 127.2 616.6 125.4 616.4 122.8
-            L 615 107.6
-            L 631 91.6
-            L 642.5 128
-            L 650 115.6
-            L 642.5 80
-            L 650 72.5
-            C 659 63.5 668 57 666 52 Z
-          " fill="url(#ftPlaneGrad)" />
-
-          <!-- Tagline: TRAVEL AND TOURS -->
+          <path d="M 666 52 C 661 50 650 55 641 64 L 634 71 L 598 64 L 586 71 L 622 83 L 606 99 L 591 97.5 C 588.5 97.2 586.5 99.6 588.2 101.6 L 602.5 111.2 L 612.2 125.6 C 614.2 127.2 616.6 125.4 616.4 122.8 L 615 107.6 L 631 91.6 L 642.5 128 L 650 115.6 L 642.5 80 L 650 72.5 C 659 63.5 668 57 666 52 Z" fill="url(#ftPlaneGrad)" />
           <text x="244" y="220" fill="#74A9C4" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="26" letter-spacing="5.8">TRAVEL AND TOURS</text>
         </svg>
       </a>
 
       <p class="text-slate-400 text-center sm:text-right">
-        Educational &amp; Corporate Desk • +63 962 812 9370 • DTI &amp; Business Permit Registered • BIR OR Issued
+        Educational &amp; Corporate Desk • +63 962 812 9370 • DTI BN #6185713 • 2026 Mayor’s Permit #06505 • BIR Form 2303
       </p>
     </div>
   </footer>
@@ -884,6 +965,7 @@
   <script>
     lucide.createIcons();
 
+    // 1. Package Tier Switcher
     function switchPackageTab(tierId) {
       document.querySelectorAll('.pkg-panel').forEach(panel => {
         panel.classList.add('hidden');
@@ -897,6 +979,135 @@
       const activeBtn = document.getElementById('tab-' + tierId);
       activeBtn.classList.add('tab-active');
       activeBtn.classList.remove('bg-white', 'text-slate-700');
+    }
+
+    // 2. Business Permits & Documents Filter
+    function filterDocuments(category) {
+      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+        btn.classList.remove('doc-filter-active');
+        btn.classList.add('bg-white', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById('doc-btn-' + category);
+      activeBtn.classList.add('doc-filter-active');
+      activeBtn.classList.remove('bg-white', 'text-slate-700');
+
+      document.querySelectorAll('.doc-card').forEach(card => {
+        if (category === 'all' || card.dataset.docCategory === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 3. Interactive Lightbox Viewer for Permits
+    const legalDocuments = [
+      {
+        badge: 'City of San Pablo • Office of the Mayor (BPLO)',
+        title: '2026 Mayor’s Permit & Business License (Permit No. 2026-06505)',
+        src: 'image_fb8746.jpg',
+        meta: 'BIN: 0403424-2024-0010829 • Renewal • PSIC 79110 – Travel Agency Activities • Issued Jan 31, 2026'
+      },
+      {
+        badge: 'Department of Trade and Industry (DTI Philippines)',
+        title: 'Certificate of Business Name Registration (BN No. 6185713)',
+        src: 'image_fb876b.jpg',
+        meta: 'Trade Name: LUXECO TRAVEL AND TOURS (National Scope) • Valid May 29, 2024 to May 29, 2029'
+      },
+      {
+        badge: 'Bureau of Internal Revenue • Revenue Region No. 09B / RDO 055',
+        title: 'BIR Certificate of Registration (Form 2303)',
+        src: 'image_fb87a3.jpg',
+        meta: 'TIN: 440-341-876-00001 • OCN: 055RC2024000002777 • Registered June 3, 2024 • San Pablo City, Laguna'
+      }
+    ];
+
+    let currentDocIndex = 0;
+    let currentDocZoom = 1;
+
+    function openDocModal(index) {
+      currentDocIndex = index;
+      currentDocZoom = 1;
+      updateModalContent();
+      const modal = document.getElementById('docLightboxModal');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById('docLightboxModal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function navigateDocModal(step) {
+      currentDocIndex = (currentDocIndex + step + legalDocuments.length) % legalDocuments.length;
+      currentDocZoom = 1;
+      updateModalContent();
+    }
+
+    function updateModalContent() {
+      const doc = legalDocuments[currentDocIndex];
+      document.getElementById('modalDocBadge').textContent = doc.badge;
+      document.getElementById('modalDocTitle').textContent = doc.title;
+      document.getElementById('modalDocMeta').textContent = doc.meta;
+
+      const img = document.getElementById('modalDocImage');
+      img.src = doc.src;
+      img.alt = doc.title;
+      applyZoom();
+    }
+
+    function adjustDocZoom(delta) {
+      currentDocZoom = Math.min(2.5, Math.max(0.75, +(currentDocZoom + delta).toFixed(2)));
+      applyZoom();
+    }
+
+    function resetDocZoom() {
+      currentDocZoom = 1;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      const img = document.getElementById('modalDocImage');
+      img.style.transform = `scale(${currentDocZoom})`;
+      document.getElementById('modalZoomLabel').textContent = `${Math.round(currentDocZoom * 100)}%`;
+    }
+
+    // Close modal on backdrop click or keyboard shortcuts
+    document.getElementById('docLightboxModal').addEventListener('click', function (e) {
+      if (e.target === this) closeDocModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const modal = document.getElementById('docLightboxModal');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeDocModal();
+      if (e.key === 'ArrowRight') navigateDocModal(1);
+      if (e.key === 'ArrowLeft') navigateDocModal(-1);
+    });
+
+    // 4. Copy Registration Summary for School Procurement
+    function copyVerificationDetails(btn) {
+      const summary = [
+        'LUXECO TRAVEL AND TOURS — OFFICIAL REGISTRATION SUMMARY',
+        '• 2026 Mayor’s Permit No.: 2026-06505 (BIN: 0403424-2024-0010829, City of San Pablo, Laguna)',
+        '• DTI Business Name No.: 6185713 (National Scope, Valid May 29, 2024 – May 29, 2029)',
+        '• BIR Form 2303 TIN: 440-341-876-00001 (RDO No. 055 – San Pablo City, East Laguna)',
+        '• Line of Business (PSIC): 79110 – Travel Agency Activities'
+      ].join('\n');
+
+      navigator.clipboard.writeText(summary).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i><span>Copied to Clipboard!</span>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          lucide.createIcons();
+        }, 2200);
+      });
     }
   </script>
 </body>
