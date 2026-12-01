@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -58,6 +60,11 @@
       background-color: #1E436D;
       color: #ffffff;
       border-color: #1E436D;
+    }
+    #proposalQrCode img,
+    #proposalQrCode canvas {
+      display: block;
+      margin: 0 auto;
     }
   </style>
 </head>
@@ -1001,21 +1008,30 @@
         </article>
       </div>
 
-      <!-- Verification Summary Bar for School Accounting / Liquidation -->
-      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-3">
+      <!-- Verification Summary Bar with Scannable Proposal QR Code -->
+      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-luxnavy-800 text-luxcyan-400 flex items-center justify-center shrink-0">
             <i data-lucide="shield-check" class="w-5 h-5"></i>
           </div>
           <div>
             <p class="text-sm font-bold text-luxnavy-900">Ready for University &amp; School Vendor Accreditation</p>
-            <p class="text-xs text-slate-600">Certified true copies, official BIR receipts/invoices, and notarized tour contracts are furnished upon proposal approval.</p>
+            <p class="text-xs text-slate-600 mt-0.5">Certified true copies, official BIR receipts/invoices, and notarized tour contracts are furnished upon proposal approval.</p>
           </div>
         </div>
-        <button onclick="copyVerificationDetails(this)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-luxnavy-800 text-luxnavy-900 hover:text-white border border-slate-300 text-xs font-semibold inline-flex items-center gap-2 transition-all shrink-0 cursor-pointer no-print">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span>Copy Registration Details</span>
-        </button>
+
+        <!-- Scannable QR Code Card -->
+        <a href="https://lancegabealcantara.github.io/LUXECO.PAMPANGA.PROPOSAL/" target="_blank" rel="noopener noreferrer" title="Scan or click to view digital proposal" class="flex items-center gap-3.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 shadow-sm hover:border-luxcyan-500 transition-colors shrink-0">
+          <div id="proposalQrCode" class="p-1 bg-white rounded-md shrink-0"></div>
+          <div class="text-left">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-luxcyan-600">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+              <span>Scan Proposal</span>
+            </span>
+            <p class="text-xs font-bold text-luxnavy-900 leading-tight mt-0.5">Digital E-Proposal</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Scan with phone camera</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -1129,6 +1145,16 @@
   <!-- Interactive Scripts -->
   <script>
     lucide.createIcons();
+
+    // Generate Scannable QR Code for the Proposal URL
+    new QRCode(document.getElementById("proposalQrCode"), {
+      text: "https://lancegabealcantara.github.io/LUXECO.PAMPANGA.PROPOSAL/",
+      width: 76,
+      height: 76,
+      colorDark: "#153152",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
 
     // 1. Package Option Switcher
     function switchPackageTab(tierId) {
@@ -1261,27 +1287,6 @@
       if (e.key === 'ArrowRight') navigateDocModal(1);
       if (e.key === 'ArrowLeft') navigateDocModal(-1);
     });
-
-    // 4. Copy Registration Summary for School Procurement
-    function copyVerificationDetails(btn) {
-      const summary = [
-        'LUXECO TRAVEL AND TOURS — OFFICIAL REGISTRATION SUMMARY',
-        '• 2026 Mayor’s Permit No.: 2026-06505 (BIN: 0403424-2024-0010829, City of San Pablo, Laguna)',
-        '• DTI Business Name No.: 6185713 (National Scope, Valid May 29, 2024 – May 29, 2029)',
-        '• BIR Form 2303 TIN: 440-341-876-00001 (RDO No. 055 – San Pablo City, East Laguna)',
-        '• Line of Business (PSIC): 79110 – Travel Agency Activities'
-      ].join('\n');
-
-      navigator.clipboard.writeText(summary).then(() => {
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i><span>Copied to Clipboard!</span>';
-        lucide.createIcons();
-        setTimeout(() => {
-          btn.innerHTML = originalHTML;
-          lucide.createIcons();
-        }, 2200);
-      });
-    }
   </script>
 </body>
 </html>
